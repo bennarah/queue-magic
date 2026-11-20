@@ -1,0 +1,86 @@
+{
+  "id": "rides",
+  "name": "Disneyland Rides",
+  "entries": [
+    {
+      "word": "Space Mountain",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Haunted Mansion",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Pirates of the Caribbean",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Matterhorn Bobsleds",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Big Thunder Mountain Railroad",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Jungle Cruise",
+      "difficulty": "easy"
+    },
+    {
+      "word": "it's a small world",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Indiana Jones Adventure",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Peter Pan's Flight",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Rise of the Resistance",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Smugglers Run",
+      "difficulty": "hard"
+    },
+    {
+      "word": "Tiana's Bayou Adventure",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Radiator Springs Racers",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Incredicoaster",
+      "difficulty": "hard"
+    },
+    {
+      "word": "Soarin'",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Toy Story Midway Mania",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Mickey & Minnie's Runaway Railway",
+      "difficulty": "hard"
+    },
+    {
+      "word": "Autopia",
+      "difficulty": "hard"
+    },
+    {
+      "word": "Dumbo the Flying Elephant",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Mad Tea Party",
+      "difficulty": "medium"
+    }
+  ]
+}

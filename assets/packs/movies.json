@@ -1,0 +1,86 @@
+{
+  "id": "movies",
+  "name": "Movies",
+  "entries": [
+    {
+      "word": "The Lion King",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Frozen",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Moana",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Coco",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Toy Story",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Up",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Encanto",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Aladdin",
+      "difficulty": "easy"
+    },
+    {
+      "word": "The Little Mermaid",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Beauty and the Beast",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Zootopia",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Ratatouille",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Inside Out",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Tangled",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Lilo & Stitch",
+      "difficulty": "medium"
+    },
+    {
+      "word": "WALL-E",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Monsters, Inc.",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Finding Nemo",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Big Hero 6",
+      "difficulty": "medium"
+    },
+    {
+      "word": "The Emperor's New Groove",
+      "difficulty": "hard"
+    }
+  ]
+}

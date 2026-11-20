@@ -1,0 +1,86 @@
+{
+  "id": "characters",
+  "name": "Characters",
+  "entries": [
+    {
+      "word": "Mickey Mouse",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Stitch",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Elsa",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Olaf",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Moana",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Simba",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Buzz Lightyear",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Woody",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Maleficent",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Ursula",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Genie",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Rapunzel",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Mulan",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Baymax",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Tinker Bell",
+      "difficulty": "easy"
+    },
+    {
+      "word": "Cruella de Vil",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Hades",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Flounder",
+      "difficulty": "medium"
+    },
+    {
+      "word": "Abu",
+      "difficulty": "hard"
+    },
+    {
+      "word": "Pascal",
+      "difficulty": "hard"
+    }
+  ]
+}
