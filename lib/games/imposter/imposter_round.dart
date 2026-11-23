@@ -2,7 +2,8 @@ import 'dart:math';
 
 /// The phases of one imposter round, in order.
 ///
-/// reveal -> clues -> voting -> (imposterGuess) -> results
+/// reveal -> clues -> lapComplete -> (more laps...) -> voting
+///   -> (imposterGuess) -> results
 enum ImposterPhase {
   /// The phone is passed around and each player privately sees their card.
   reveal,
@@ -10,7 +11,12 @@ enum ImposterPhase {
   /// Players take turns giving a one-word clue out loud.
   clues,
 
-  /// The phone is passed around again and each player votes.
+  /// Everyone has given a clue this lap. The group picks another lap
+  /// or starts the vote.
+  lapComplete,
+
+  /// The group points, argues and agrees out loud on who the imposter
+  /// is, then taps that player.
   voting,
 
   /// The imposter was caught and gets one chance to guess the word.
@@ -22,7 +28,7 @@ enum ImposterPhase {
 
 /// How a finished round ended.
 enum ImposterOutcome {
-  /// The group voted for the wrong person, or the vote was tied.
+  /// The group accused the wrong person.
   imposterEscaped,
 
   /// The imposter was caught but guessed the secret word.
@@ -43,11 +49,9 @@ class ImposterRound {
     required this.secretWord,
     required this.imposterIndex,
     required this.firstClueGiver,
-    required this.cluesPerPlayer,
     required this.phase,
     required this.revealIndex,
     required this.cluesGiven,
-    required this.votes,
     this.accusedIndex,
     this.imposterGuess,
     this.outcome,
@@ -60,7 +64,6 @@ class ImposterRound {
     required List<String> players,
     required String secretWord,
     Random? random,
-    int cluesPerPlayer = 1,
   }) {
     final names = players.map((p) => p.trim()).toList();
     if (names.length < minPlayers || names.length > maxPlayers) {
@@ -77,10 +80,6 @@ class ImposterRound {
       throw ArgumentError.value(
           secretWord, 'secretWord', 'Secret word cannot be empty.');
     }
-    if (cluesPerPlayer < 1) {
-      throw ArgumentError.value(
-          cluesPerPlayer, 'cluesPerPlayer', 'Must be at least 1.');
-    }
 
     final rng = random ?? Random();
     return ImposterRound._(
@@ -88,11 +87,9 @@ class ImposterRound {
       secretWord: secretWord.trim(),
       imposterIndex: rng.nextInt(names.length),
       firstClueGiver: rng.nextInt(names.length),
-      cluesPerPlayer: cluesPerPlayer,
       phase: ImposterPhase.reveal,
       revealIndex: 0,
       cluesGiven: 0,
-      votes: const {},
     );
   }
 
@@ -106,19 +103,15 @@ class ImposterRound {
   final String secretWord;
   final int imposterIndex;
   final int firstClueGiver;
-  final int cluesPerPlayer;
   final ImposterPhase phase;
 
   /// During [ImposterPhase.reveal]: whose turn it is to see their card.
   final int revealIndex;
 
-  /// How many clues have been given so far.
+  /// How many clues have been given so far, across all laps.
   final int cluesGiven;
 
-  /// Voter index -> suspect index.
-  final Map<int, int> votes;
-
-  /// The player the group voted out, or null if the vote was tied.
+  /// The player the group accused.
   final int? accusedIndex;
 
   /// The caught imposter's guess, if they made one.
@@ -158,91 +151,61 @@ class ImposterRound {
 
   // ----------------------------------------------------------------- clues
 
-  int get totalClues => playerCount * cluesPerPlayer;
+  /// Laps where every player has given a clue.
+  int get lapsCompleted => cluesGiven ~/ playerCount;
 
-  /// Whose turn it is to give a clue. Turns go around the group,
-  /// starting from [firstClueGiver].
+  /// The lap being played now, starting at 1.
+  int get currentLap => lapsCompleted + 1;
+
+  /// Whose turn it is to give a clue. Every lap goes around the group
+  /// in the same order, starting from [firstClueGiver].
   int get currentClueGiver {
     _requirePhase(ImposterPhase.clues);
     return (firstClueGiver + cluesGiven) % playerCount;
   }
 
-  /// The current player gave their clue. After the last clue,
-  /// the round moves to [ImposterPhase.voting].
+  /// The current player gave their clue. After the last player in the
+  /// lap, the round moves to [ImposterPhase.lapComplete].
   ImposterRound clueGiven() {
     _requirePhase(ImposterPhase.clues);
     final given = cluesGiven + 1;
-    if (given == totalClues) {
-      return _copyWith(cluesGiven: given, phase: ImposterPhase.voting);
+    if (given % playerCount == 0) {
+      return _copyWith(cluesGiven: given, phase: ImposterPhase.lapComplete);
     }
     return _copyWith(cluesGiven: given);
   }
 
+  /// The group wants more clues: start another lap.
+  ImposterRound anotherLap() {
+    _requirePhase(ImposterPhase.lapComplete);
+    return _copyWith(phase: ImposterPhase.clues);
+  }
+
+  /// The group is ready to vote. Allowed after a lap, or in the middle
+  /// of one if everyone already knows.
+  ImposterRound startVoting() {
+    if (phase != ImposterPhase.lapComplete && phase != ImposterPhase.clues) {
+      throw StateError('Voting can only start during or after clues, '
+          'but the round is in $phase.');
+    }
+    return _copyWith(phase: ImposterPhase.voting);
+  }
+
   // ---------------------------------------------------------------- voting
 
-  /// Whose turn it is to vote. Players vote in seat order.
-  int get currentVoter {
-    _requirePhase(ImposterPhase.voting);
-    return votes.length;
-  }
-
-  /// The current voter votes for [suspect]. Nobody can vote for themselves.
-  /// After the last vote, the result is worked out.
-  ImposterRound castVote(int suspect) {
+  /// The group agreed out loud on [suspect]. If that's the imposter,
+  /// they get one chance to guess the word. Otherwise the imposter escapes.
+  ImposterRound accuse(int suspect) {
     _requirePhase(ImposterPhase.voting);
     _checkPlayer(suspect);
-    final voter = votes.length;
-    if (suspect == voter) {
-      throw ArgumentError.value(suspect, 'suspect', 'Cannot vote for yourself.');
-    }
-
-    final newVotes = Map<int, int>.unmodifiable({...votes, voter: suspect});
-    if (newVotes.length < playerCount) {
-      return _copyWith(votes: newVotes);
-    }
-    return _resolveVote(newVotes);
-  }
-
-  /// Votes received per player.
-  Map<int, int> get tally {
-    final counts = <int, int>{};
-    for (final suspect in votes.values) {
-      counts[suspect] = (counts[suspect] ?? 0) + 1;
-    }
-    return counts;
-  }
-
-  ImposterRound _resolveVote(Map<int, int> allVotes) {
-    final counts = <int, int>{};
-    for (final suspect in allVotes.values) {
-      counts[suspect] = (counts[suspect] ?? 0) + 1;
-    }
-    final top = counts.values.reduce(max);
-    final leaders = counts.entries
-        .where((e) => e.value == top)
-        .map((e) => e.key)
-        .toList();
-
-    // A tie means nobody is voted out, so the imposter escapes.
-    if (leaders.length != 1) {
+    if (suspect == imposterIndex) {
       return _copyWith(
-        votes: allVotes,
-        phase: ImposterPhase.results,
-        outcome: ImposterOutcome.imposterEscaped,
-      );
-    }
-
-    final accused = leaders.single;
-    if (accused == imposterIndex) {
-      return _copyWith(
-        votes: allVotes,
-        accusedIndex: accused,
+        accusedIndex: suspect,
         phase: ImposterPhase.imposterGuess,
       );
     }
     return _copyWith(
-      votes: allVotes,
-      accusedIndex: accused,
+      accusedIndex: suspect,
       phase: ImposterPhase.results,
       outcome: ImposterOutcome.imposterEscaped,
     );
@@ -293,7 +256,6 @@ class ImposterRound {
     ImposterPhase? phase,
     int? revealIndex,
     int? cluesGiven,
-    Map<int, int>? votes,
     int? accusedIndex,
     String? imposterGuess,
     ImposterOutcome? outcome,
@@ -303,11 +265,9 @@ class ImposterRound {
         secretWord: secretWord,
         imposterIndex: imposterIndex,
         firstClueGiver: firstClueGiver,
-        cluesPerPlayer: cluesPerPlayer,
         phase: phase ?? this.phase,
         revealIndex: revealIndex ?? this.revealIndex,
         cluesGiven: cluesGiven ?? this.cluesGiven,
-        votes: votes ?? this.votes,
         accusedIndex: accusedIndex ?? this.accusedIndex,
         imposterGuess: imposterGuess ?? this.imposterGuess,
         outcome: outcome ?? this.outcome,

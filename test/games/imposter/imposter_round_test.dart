@@ -9,35 +9,34 @@ ImposterRound newRound({
   List<String> players = fourPlayers,
   String word = 'Space Mountain',
   int seed = 1,
-  int cluesPerPlayer = 1,
 }) =>
     ImposterRound.start(
       players: players,
       secretWord: word,
       random: Random(seed),
-      cluesPerPlayer: cluesPerPlayer,
     );
 
-/// Moves a round through the reveal and clue phases to voting.
-ImposterRound toVoting(ImposterRound round) {
+/// Moves a round through the reveal phase to the start of the clues.
+ImposterRound toClues(ImposterRound round) {
   var r = round;
   while (r.phase == ImposterPhase.reveal) {
     r = r.cardSeen();
   }
+  return r;
+}
+
+/// Plays one full lap of clues.
+ImposterRound playLap(ImposterRound round) {
+  var r = round;
   while (r.phase == ImposterPhase.clues) {
     r = r.clueGiven();
   }
   return r;
 }
 
-/// Every player votes using [pick], which gets the voter's index.
-ImposterRound voteAll(ImposterRound round, int Function(int voter) pick) {
-  var r = round;
-  while (r.phase == ImposterPhase.voting) {
-    r = r.castVote(pick(r.currentVoter));
-  }
-  return r;
-}
+/// Reveal, one lap of clues, then start voting.
+ImposterRound toVoting(ImposterRound round) =>
+    playLap(toClues(round)).startVoting();
 
 void main() {
   group('start', () {
@@ -93,10 +92,7 @@ void main() {
 
   group('clues', () {
     test('turns start at the first clue giver and wrap around', () {
-      var r = newRound();
-      while (r.phase == ImposterPhase.reveal) {
-        r = r.cardSeen();
-      }
+      var r = toClues(newRound());
       final order = <int>[];
       while (r.phase == ImposterPhase.clues) {
         order.add(r.currentClueGiver);
@@ -104,71 +100,68 @@ void main() {
       }
       final first = r.firstClueGiver;
       expect(order, [for (var i = 0; i < 4; i++) (first + i) % 4]);
-      expect(r.phase, ImposterPhase.voting);
+      expect(r.phase, ImposterPhase.lapComplete);
+      expect(r.lapsCompleted, 1);
     });
 
-    test('two clues per player means two trips around the group', () {
-      final r = newRound(cluesPerPlayer: 2);
-      expect(r.totalClues, 8);
-      expect(toVoting(r).cluesGiven, 8);
+    test('another lap goes around in the same order', () {
+      final afterOne = playLap(toClues(newRound()));
+      final second = afterOne.anotherLap();
+      expect(second.phase, ImposterPhase.clues);
+      expect(second.currentLap, 2);
+      expect(second.currentClueGiver, second.firstClueGiver);
+      expect(playLap(second).lapsCompleted, 2);
+    });
+
+    test('laps keep going until the group starts voting', () {
+      var r = toClues(newRound());
+      for (var lap = 0; lap < 5; lap++) {
+        r = playLap(r);
+        expect(r.phase, ImposterPhase.lapComplete);
+        if (lap < 4) r = r.anotherLap();
+      }
+      expect(r.lapsCompleted, 5);
+      expect(r.startVoting().phase, ImposterPhase.voting);
+    });
+
+    test('voting can start in the middle of a lap', () {
+      final r = toClues(newRound()).clueGiven();
+      expect(r.startVoting().phase, ImposterPhase.voting);
+    });
+
+    test('voting cannot start before the clues', () {
+      expect(() => newRound().startVoting(), throwsStateError);
     });
   });
 
   group('voting', () {
-    test('nobody can vote for themselves', () {
+    test('accusing the imposter gives them a chance to guess', () {
       final r = toVoting(newRound());
-      expect(() => r.castVote(r.currentVoter), throwsArgumentError);
-    });
-
-    test('rejects a vote for a player who does not exist', () {
-      final r = toVoting(newRound());
-      expect(() => r.castVote(99), throwsRangeError);
-    });
-
-    test('catching the imposter gives them a chance to guess', () {
-      final r = toVoting(newRound());
-      final imp = r.imposterIndex;
-      final done = voteAll(
-        r,
-        (voter) => voter == imp ? (imp + 1) % r.playerCount : imp,
-      );
+      final done = r.accuse(r.imposterIndex);
       expect(done.phase, ImposterPhase.imposterGuess);
-      expect(done.accusedIndex, imp);
-      expect(done.tally[imp], r.playerCount - 1);
+      expect(done.accusedIndex, r.imposterIndex);
     });
 
-    test('voting out the wrong player lets the imposter escape', () {
+    test('accusing the wrong player lets the imposter escape', () {
       final r = toVoting(newRound());
-      final imp = r.imposterIndex;
-      final innocent = (imp + 1) % r.playerCount;
-      final done = voteAll(
-        r,
-        (voter) => voter == innocent ? imp : innocent,
-      );
+      final innocent = (r.imposterIndex + 1) % r.playerCount;
+      final done = r.accuse(innocent);
       expect(done.phase, ImposterPhase.results);
       expect(done.accusedIndex, innocent);
       expect(done.outcome, ImposterOutcome.imposterEscaped);
       expect(done.imposterWon, isTrue);
     });
 
-    test('a tied vote lets the imposter escape', () {
+    test('rejects a player who does not exist', () {
       final r = toVoting(newRound());
-      // 0 -> 1, 1 -> 0, 2 -> 3, 3 -> 2: everyone gets one vote.
-      final done = voteAll(r, (voter) => voter ^ 1);
-      expect(done.phase, ImposterPhase.results);
-      expect(done.accusedIndex, isNull);
-      expect(done.outcome, ImposterOutcome.imposterEscaped);
+      expect(() => r.accuse(99), throwsRangeError);
     });
   });
 
   group('imposter guess', () {
     ImposterRound caught({String word = 'Space Mountain'}) {
       final r = toVoting(newRound(word: word));
-      final imp = r.imposterIndex;
-      return voteAll(
-        r,
-        (voter) => voter == imp ? (imp + 1) % r.playerCount : imp,
-      );
+      return r.accuse(r.imposterIndex);
     }
 
     test('a wrong guess means the group wins', () {
@@ -194,7 +187,7 @@ void main() {
   test('actions in the wrong phase throw', () {
     final r = newRound();
     expect(r.clueGiven, throwsStateError);
-    expect(() => r.castVote(1), throwsStateError);
+    expect(() => r.accuse(1), throwsStateError);
     expect(() => r.submitImposterGuess('x'), throwsStateError);
     expect(() => toVoting(r).cardSeen(), throwsStateError);
   });
