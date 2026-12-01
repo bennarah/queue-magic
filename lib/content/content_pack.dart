@@ -5,16 +5,24 @@ enum Difficulty { easy, medium, hard }
 
 /// One word or name in a content pack, e.g. "Space Mountain".
 class PackEntry {
-  const PackEntry({required this.word, this.difficulty = Difficulty.medium});
+  const PackEntry({
+    required this.word,
+    this.difficulty = Difficulty.medium,
+    this.detail,
+  });
 
   factory PackEntry.fromJson(Map<String, dynamic> json) => PackEntry(
         word: json['word'] as String,
         difficulty: Difficulty.values
             .byName(json['difficulty'] as String? ?? Difficulty.medium.name),
+        detail: json['detail'] as String?,
       );
 
   final String word;
   final Difficulty difficulty;
+
+  /// Optional extra line shown under the word, e.g. "from Lilo & Stitch".
+  final String? detail;
 }
 
 /// A themed list of words that any game can draw from

@@ -47,6 +47,7 @@ class ImposterRound {
   const ImposterRound._({
     required this.players,
     required this.secretWord,
+    this.secretDetail,
     required this.imposterIndex,
     required this.firstClueGiver,
     required this.phase,
@@ -63,6 +64,7 @@ class ImposterRound {
   factory ImposterRound.start({
     required List<String> players,
     required String secretWord,
+    String? secretDetail,
     Random? random,
   }) {
     final names = players.map((p) => p.trim()).toList();
@@ -85,6 +87,7 @@ class ImposterRound {
     return ImposterRound._(
       players: List.unmodifiable(names),
       secretWord: secretWord.trim(),
+      secretDetail: secretDetail,
       imposterIndex: rng.nextInt(names.length),
       firstClueGiver: rng.nextInt(names.length),
       phase: ImposterPhase.reveal,
@@ -101,6 +104,10 @@ class ImposterRound {
 
   final List<String> players;
   final String secretWord;
+
+  /// Extra line shown under the word on real cards, e.g. the movie a
+  /// character is from. Never shown to the imposter.
+  final String? secretDetail;
   final int imposterIndex;
   final int firstClueGiver;
   final ImposterPhase phase;
@@ -128,6 +135,13 @@ class ImposterRound {
   String cardFor(int player) {
     _checkPlayer(player);
     return isImposter(player) ? imposterCard : secretWord;
+  }
+
+  /// The extra line under [player]'s card, or null (always null for the
+  /// imposter, since it would be a hint).
+  String? detailFor(int player) {
+    _checkPlayer(player);
+    return isImposter(player) ? null : secretDetail;
   }
 
   // ---------------------------------------------------------------- reveal
@@ -263,6 +277,7 @@ class ImposterRound {
       ImposterRound._(
         players: players,
         secretWord: secretWord,
+        secretDetail: secretDetail,
         imposterIndex: imposterIndex,
         firstClueGiver: firstClueGiver,
         phase: phase ?? this.phase,

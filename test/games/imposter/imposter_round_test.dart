@@ -80,6 +80,21 @@ void main() {
       expect(r.cardFor(r.imposterIndex), ImposterRound.imposterCard);
     });
 
+    test('the detail line is shown to everyone except the imposter', () {
+      final r = ImposterRound.start(
+        players: fourPlayers,
+        secretWord: 'Stitch',
+        secretDetail: 'from Lilo & Stitch',
+        random: Random(1),
+      );
+      for (var i = 0; i < r.playerCount; i++) {
+        expect(
+          r.detailFor(i),
+          r.isImposter(i) ? isNull : 'from Lilo & Stitch',
+        );
+      }
+    });
+
     test('passes the phone around, then moves to clues', () {
       var r = newRound();
       for (var i = 0; i < fourPlayers.length; i++) {

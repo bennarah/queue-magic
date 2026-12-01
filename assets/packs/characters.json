@@ -4,83 +4,103 @@
   "entries": [
     {
       "word": "Mickey Mouse",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "from the classic Mickey Mouse cartoons"
     },
     {
       "word": "Stitch",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "from Lilo & Stitch"
     },
     {
       "word": "Elsa",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "from Frozen"
     },
     {
       "word": "Olaf",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "from Frozen"
     },
     {
       "word": "Moana",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "from Moana"
     },
     {
       "word": "Simba",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "from The Lion King"
     },
     {
       "word": "Buzz Lightyear",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "from Toy Story"
     },
     {
       "word": "Woody",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "from Toy Story"
     },
     {
       "word": "Maleficent",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "from Sleeping Beauty"
     },
     {
       "word": "Ursula",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "from The Little Mermaid"
     },
     {
       "word": "Genie",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "from Aladdin"
     },
     {
       "word": "Rapunzel",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "from Tangled"
     },
     {
       "word": "Mulan",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "from Mulan"
     },
     {
       "word": "Baymax",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "from Big Hero 6"
     },
     {
       "word": "Tinker Bell",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "from Peter Pan"
     },
     {
       "word": "Cruella de Vil",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "from 101 Dalmatians"
     },
     {
       "word": "Hades",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "from Hercules"
     },
     {
       "word": "Flounder",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "from The Little Mermaid"
     },
     {
       "word": "Abu",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "detail": "from Aladdin"
     },
     {
       "word": "Pascal",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "detail": "from Tangled"
     }
   ]
 }

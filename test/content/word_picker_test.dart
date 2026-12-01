@@ -46,11 +46,13 @@ void main() {
     final pack = ContentPack.fromJsonString('''
       {"id": "rides", "name": "Rides", "entries": [
         {"word": "Space Mountain", "difficulty": "easy"},
-        {"word": "Autopia"}
+        {"word": "Autopia", "detail": "in Tomorrowland"}
       ]}
     ''');
     expect(pack.name, 'Rides');
     expect(pack.entries.first.difficulty, Difficulty.easy);
     expect(pack.entries.last.difficulty, Difficulty.medium);
+    expect(pack.entries.first.detail, isNull);
+    expect(pack.entries.last.detail, 'in Tomorrowland');
   });
 }

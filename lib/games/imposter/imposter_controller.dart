@@ -27,9 +27,11 @@ class ImposterController extends Notifier<ImposterRound?> {
     final random = ref.read(randomProvider);
     final picker = WordPicker(entries: words, random: random);
     _picker = picker;
+    final entry = picker.next();
     state = ImposterRound.start(
       players: players,
-      secretWord: picker.next().word,
+      secretWord: entry.word,
+      secretDetail: entry.detail,
       random: random,
     );
   }
@@ -37,9 +39,11 @@ class ImposterController extends Notifier<ImposterRound?> {
   /// Same players, new word, new imposter. Recent words aren't repeated.
   void playAgain() {
     final round = _requireRound();
+    final entry = _picker!.next();
     state = ImposterRound.start(
       players: round.players,
-      secretWord: _picker!.next().word,
+      secretWord: entry.word,
+      secretDetail: entry.detail,
       random: ref.read(randomProvider),
     );
   }
