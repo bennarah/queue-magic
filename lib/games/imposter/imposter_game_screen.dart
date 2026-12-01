@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'imposter_controller.dart';
 import 'imposter_round.dart';
 import 'views/clues_view.dart';
+import 'views/guess_view.dart';
+import 'views/results_view.dart';
 import 'views/reveal_view.dart';
+import 'views/vote_view.dart';
 
 /// Shows the view for whichever phase the round is in.
 class ImposterGameScreen extends ConsumerWidget {
@@ -30,15 +33,11 @@ class ImposterGameScreen extends ConsumerWidget {
       case ImposterPhase.lapComplete:
         return CluesView(round: round);
       case ImposterPhase.voting:
+        return VoteView(round: round);
       case ImposterPhase.imposterGuess:
+        return GuessView(round: round);
       case ImposterPhase.results:
-        // Placeholder until each phase gets its own view.
-        return Center(
-          child: Text(
-            'Phase: ${round.phase.name}',
-            textAlign: TextAlign.center,
-          ),
-        );
+        return ResultsView(round: round);
     }
   }
 }

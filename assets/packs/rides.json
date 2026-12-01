@@ -4,83 +4,103 @@
   "entries": [
     {
       "word": "Space Mountain",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "in Tomorrowland"
     },
     {
       "word": "Haunted Mansion",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "in New Orleans Square"
     },
     {
       "word": "Pirates of the Caribbean",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "in New Orleans Square"
     },
     {
       "word": "Matterhorn Bobsleds",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "in Fantasyland"
     },
     {
       "word": "Big Thunder Mountain Railroad",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "in Frontierland"
     },
     {
       "word": "Jungle Cruise",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "in Adventureland"
     },
     {
       "word": "it's a small world",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "in Fantasyland"
     },
     {
       "word": "Indiana Jones Adventure",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "in Adventureland"
     },
     {
       "word": "Peter Pan's Flight",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "in Fantasyland"
     },
     {
       "word": "Rise of the Resistance",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "in Star Wars: Galaxy's Edge"
     },
     {
       "word": "Smugglers Run",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "detail": "in Star Wars: Galaxy's Edge"
     },
     {
       "word": "Tiana's Bayou Adventure",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "in Bayou Country"
     },
     {
       "word": "Radiator Springs Racers",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "in Cars Land, California Adventure"
     },
     {
       "word": "Incredicoaster",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "detail": "on Pixar Pier, California Adventure"
     },
     {
       "word": "Soarin'",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "in Grizzly Peak, California Adventure"
     },
     {
       "word": "Toy Story Midway Mania",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "on Pixar Pier, California Adventure"
     },
     {
       "word": "Mickey & Minnie's Runaway Railway",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "detail": "in Mickey's Toontown"
     },
     {
       "word": "Autopia",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "detail": "in Tomorrowland"
     },
     {
       "word": "Dumbo the Flying Elephant",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "detail": "in Fantasyland"
     },
     {
       "word": "Mad Tea Party",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "detail": "in Fantasyland"
     }
   ]
 }

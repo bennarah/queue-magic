@@ -167,6 +167,13 @@ void main() {
       expect(done.imposterWon, isTrue);
     });
 
+    test('not agreeing lets the imposter escape', () {
+      final done = toVoting(newRound()).noAgreement();
+      expect(done.phase, ImposterPhase.results);
+      expect(done.accusedIndex, isNull);
+      expect(done.outcome, ImposterOutcome.imposterEscaped);
+    });
+
     test('rejects a player who does not exist', () {
       final r = toVoting(newRound());
       expect(() => r.accuse(99), throwsRangeError);
@@ -178,6 +185,13 @@ void main() {
       final r = toVoting(newRound(word: word));
       return r.accuse(r.imposterIndex);
     }
+
+    test('the group judges an out-loud guess', () {
+      expect(caught().imposterGuessed(correct: true).outcome,
+          ImposterOutcome.imposterGuessedWord);
+      expect(caught().imposterGuessed(correct: false).outcome,
+          ImposterOutcome.groupWon);
+    });
 
     test('a wrong guess means the group wins', () {
       final done = caught().submitImposterGuess('Haunted Mansion');

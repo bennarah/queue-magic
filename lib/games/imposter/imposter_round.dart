@@ -28,7 +28,7 @@ enum ImposterPhase {
 
 /// How a finished round ended.
 enum ImposterOutcome {
-  /// The group accused the wrong person.
+  /// The group accused the wrong person, or couldn't agree.
   imposterEscaped,
 
   /// The imposter was caught but guessed the secret word.
@@ -118,7 +118,7 @@ class ImposterRound {
   /// How many clues have been given so far, across all laps.
   final int cluesGiven;
 
-  /// The player the group accused.
+  /// The player the group accused, or null if they couldn't agree.
   final int? accusedIndex;
 
   /// The caught imposter's guess, if they made one.
@@ -225,6 +225,15 @@ class ImposterRound {
     );
   }
 
+  /// The group couldn't agree on anyone, so the imposter escapes.
+  ImposterRound noAgreement() {
+    _requirePhase(ImposterPhase.voting);
+    return _copyWith(
+      phase: ImposterPhase.results,
+      outcome: ImposterOutcome.imposterEscaped,
+    );
+  }
+
   // --------------------------------------------------------- imposter guess
 
   /// The caught imposter's one guess at the secret word. Capitals,
@@ -234,6 +243,17 @@ class ImposterRound {
     final correct = _normalize(guess) == _normalize(secretWord);
     return _copyWith(
       imposterGuess: guess,
+      phase: ImposterPhase.results,
+      outcome: correct
+          ? ImposterOutcome.imposterGuessedWord
+          : ImposterOutcome.groupWon,
+    );
+  }
+
+  /// The caught imposter guessed out loud and the group judged it.
+  ImposterRound imposterGuessed({required bool correct}) {
+    _requirePhase(ImposterPhase.imposterGuess);
+    return _copyWith(
       phase: ImposterPhase.results,
       outcome: correct
           ? ImposterOutcome.imposterGuessedWord

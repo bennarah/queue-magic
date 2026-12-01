@@ -58,6 +58,11 @@ class ImposterController extends Notifier<ImposterRound?> {
 
   void accuse(int suspect) => state = _requireRound().accuse(suspect);
 
+  void noAgreement() => state = _requireRound().noAgreement();
+
+  void imposterGuessed({required bool correct}) =>
+      state = _requireRound().imposterGuessed(correct: correct);
+
   void submitGuess(String guess) =>
       state = _requireRound().submitImposterGuess(guess);
 
